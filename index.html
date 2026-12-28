@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gus's Rack Em Up</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Real 3D pool at Gus's house. Free, right in your browser.">
+<meta name="theme-color" content="#0b0a09">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rack Em Up">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gus's Rack Em Up">
+<meta property="og:description" content="Real 3D pool at Gus's house. Free, right in your browser.">
+<meta property="og:image" content="https://tikib1.github.io/gus-rack-em-up/page/share.jpg">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="page/icon-192.png">
+<link rel="apple-touch-icon" href="page/icon-180.png">
+<link rel="stylesheet" href="page/page.css">
+</head>
+<body>
+<canvas class="game" id="game" tabindex="-1"></canvas>
+
+<main class="cover" id="cover">
+  <div class="card">
+    <img class="logo" src="page/logo.webp" width="720" height="624" alt="Gus's Rack Em Up">
+    <div class="track" id="track" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="done" id="done"></div>
+      <svg class="eight" id="eight" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><radialGradient id="shine" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#5c5c60"/><stop offset=".35" stop-color="#1d1d20"/><stop offset="1" stop-color="#050506"/></radialGradient></defs>
+        <circle cx="20" cy="20" r="19.5" fill="url(#shine)"/>
+        <circle cx="20" cy="20" r="9.5" fill="#f4f1e8"/>
+        <text x="20" y="25.4" text-anchor="middle" font-size="15" font-weight="900" fill="#111">8</text>
+      </svg>
+    </div>
+    <p class="note" id="note" aria-live="polite">Opening the doors</p>
+    <button class="play" id="play" type="button" hidden>TAP TO PLAY</button>
+    <p class="tip" id="tip"></p>
+  </div>
+</main>
+
+<section class="turn" id="turn" aria-live="polite">
+  <svg viewBox="0 0 120 120" aria-hidden="true"><g class="phone"><rect x="36" y="14" width="48" height="92" rx="9" fill="#14110d" stroke="#f0c251" stroke-width="4"/><rect x="43" y="25" width="34" height="66" rx="2" fill="#0f5b3c"/><circle cx="60" cy="98.500" r="3" fill="#f0c251"/></g></svg>
+  <h2>Turn your phone sideways</h2>
+  <p>Nothing happens? Switch off your phone's rotation lock first.</p>
+</section>
+
+<section class="sheet" id="apps" role="dialog" aria-modal="true" aria-labelledby="apps-title" hidden>
+  <div class="paper">
+    <h2 id="apps-title">Get the app</h2>
+    <p>Playing over Wi-Fi or online needs the app. It is free, for Android phones and Windows computers.</p>
+    <a class="play" href="https://github.com/TikiB1/gus-rack-em-up/releases/latest/download/GusRackEmUp.apk" target="_blank" rel="noopener">ANDROID</a>
+    <a class="play" href="https://github.com/TikiB1/gus-rack-em-up/releases/latest/download/GusRackEmUp-Windows.zip" target="_blank" rel="noopener">WINDOWS</a>
+    <button class="plain" id="apps-close" type="button">Back to the game</button>
+  </div>
+</section>
+
+<section class="sheet high" id="ask" role="dialog" aria-modal="true" aria-labelledby="ask-title" hidden>
+  <form class="paper" id="ask-form">
+    <h2 id="ask-title"></h2>
+    <p id="ask-note"></p>
+    <div class="line">
+      <input class="words" id="ask-words" type="text" aria-labelledby="ask-title" placeholder="Tap to type" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false">
+      <button class="play" type="submit">SAVE</button>
+      <button class="plain" id="ask-no" type="button">Cancel</button>
+    </div>
+  </form>
+</section>
+
+<section class="sheet" id="trouble" role="alertdialog" aria-modal="true" aria-labelledby="trouble-title" hidden>
+  <div class="paper">
+    <h2 id="trouble-title">The game stopped</h2>
+    <p id="trouble-text"></p>
+    <button class="play" id="again" type="button">TRY AGAIN</button>
+  </div>
+</section>
+
+<noscript><p class="note">The game needs JavaScript. Please switch it on in your browser's settings.</p></noscript>
+
+<script>
+// What the build made. The list of files with their sizes is filled in after the build (Assets/Editor/Builder.cs).
+window.gusBuild = {
+  files: {"Build/4e2d90d5efecd6accd6c68cfc0666a28.wasm.gz":[10477782,33486255],"Build/56e4bb34475814a598de83429f543008.data.gz":[44209282,53699966],"Build/9c0593c6206173288d1d0968bf082af1.loader.js":[19670,19670],"Build/a6d520b18fc6236f63597ae1b11611bb.framework.js.gz":[81957,349218],"StreamingAssets/aa/AddressablesLink/link.xml":[1623,1623],"StreamingAssets/aa/WebGL/7f97409967f478f0438d967e1550f474_monoscripts_f07e04fc0390780843977dbf14d09f4f.bundle":[1579,1579],"StreamingAssets/aa/WebGL/venues_assets_venue_arena_a4f2ad1e5ed71edc3ede259a7c503498.bundle":[11673449,11673449],"StreamingAssets/aa/WebGL/venues_assets_venue_luxury_940c53536f9cd0cb656cc83f25936c78.bundle":[12389540,12389540],"StreamingAssets/aa/WebGL/venues_assets_venue_mansion_88024ad70089b4ea066b18de38cb9ca2.bundle":[14377440,14377440],"StreamingAssets/aa/WebGL/venues_assets_venue_neighborhood_512bacd060978d5025fa00a5748319c7.bundle":[12005458,12005458],"StreamingAssets/aa/WebGL/venues_assets_venue_neon_2b3394f9d00a8a270b3dda477a789225.bundle":[8221390,8221390],"StreamingAssets/aa/WebGL/venues_assets_venue_underground_cbd94a4d6b198d218e69433825492146.bundle":[10468757,10468757],"StreamingAssets/aa/catalog.bin":[4424,4424],"StreamingAssets/aa/catalog.hash":[32,32],"StreamingAssets/aa/settings.json":[851,851]},
+  loader: "Build/9c0593c6206173288d1d0968bf082af1.loader.js",
+  data: "Build/56e4bb34475814a598de83429f543008.data.gz",
+  framework: "Build/a6d520b18fc6236f63597ae1b11611bb.framework.js.gz",
+  code: "Build/4e2d90d5efecd6accd6c68cfc0666a28.wasm.gz",
+  company: "Rack Em Up",
+  product: "Gus's Rack Em Up",
+  version: "1.0.0"
+};
+</script>
+<script src="page/page.js"></script>
+</body>
+</html>
