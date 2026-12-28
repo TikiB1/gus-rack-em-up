@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Uniform blocks</title></head><body style="margin:0;background:#333;color:#fff;font:20px sans-serif">
+<canvas id="c" width="300" height="200"></canvas><p id="t">drawing</p>
+<script>
+// For testing only: draws a small picture with a uniform block, the way every Unity game does, and tells whether the browser survives it.
+(async () => {
+  const wait = ms => new Promise(r => setTimeout(r, ms)), tell = (what, body) => fetch("/robot/" + what, { method: "POST", body }).catch(() => { });
+  const gl = document.getElementById("c").getContext("webgl2");
+  if (!gl) { await tell("say", "uniform blocks: no WebGL 2"); location.href = "/?robot=1"; return; }
+  const shader = (kind, text) => { const s = gl.createShader(kind); gl.shaderSource(s, text); gl.compileShader(s); return s; }, p = gl.createProgram();
+  gl.attachShader(p, shader(gl.VERTEX_SHADER, "#version 300 es\nlayout(std140) uniform Place { vec4 move; vec4 tint; }; in vec2 at; void main() { gl_Position = vec4(at * move.zw + move.xy, 0.0, 1.0); }"));
+  gl.attachShader(p, shader(gl.FRAGMENT_SHADER, "#version 300 es\nprecision highp float; layout(std140) uniform Place { vec4 move; vec4 tint; }; out vec4 color; void main() { color = tint; }"));
+  gl.linkProgram(p); gl.useProgram(p);
+  const say = async words => tell("say", "uniform blocks: " + words + ", lost " + gl.isContextLost() + ", error " + gl.getError());
+  await say("linked " + gl.getProgramParameter(p, gl.LINK_STATUS));
+  const v = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, v); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const e = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0, 1, 2, 0, 2, 3]), gl.STATIC_DRAW);
+  const u = gl.createBuffer(); gl.bindBuffer(gl.UNIFORM_BUFFER, u); gl.bufferData(gl.UNIFORM_BUFFER, 1024, gl.DYNAMIC_DRAW); gl.uniformBlockBinding(p, gl.getUniformBlockIndex(p, "Place"), 0);
+  for (let i = 0; i < 4; i++) gl.bufferSubData(gl.UNIFORM_BUFFER, i * 256, new Float32Array([-.6 + i * .4, 0, .15, .5, i / 3, .5, 1 - i / 3, 1]));
+  for (let f = 0; f < 90; f++) {
+    await new Promise(r => requestAnimationFrame(r)); gl.clearColor(.1, .1, .1, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    for (let i = 0; i < 4; i++) { gl.bindBufferRange(gl.UNIFORM_BUFFER, 0, u, i * 256, 32); gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0); }
+    if (f === 0) await say("drawn once");
+  }
+  await wait(1500); await say("drawn 90 times"); await tell("shot/uniform blocks"); location.href = "/?robot=1";
+})();
+</script></body></html>
