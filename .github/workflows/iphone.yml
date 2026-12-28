@@ -1,0 +1,35 @@
+# For testing only: plays the game in Safari on simulated iPhones.
+name: iPhone test
+on:
+  push:
+    branches: [iphone-test]
+permissions:
+  contents: read
+concurrency:
+  group: iphone-test
+  cancel-in-progress: true
+jobs:
+  play:
+    name: ${{ matrix.phone }}, iOS ${{ matrix.ios }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { mac: xcode-27, phone: iPhone 17, ios: "27.2" }
+          - { mac: macos-26, phone: iPhone 17 Pro Max, ios: "26.5" }
+          - { mac: macos-15, phone: iPhone SE (3rd generation), ios: "18.5" }
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: site
+      - run: python3 -u test.py "${{ matrix.phone }}" "${{ matrix.ios }}" site out
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ios-${{ matrix.ios }}
+          path: out
+          retention-days: 3
